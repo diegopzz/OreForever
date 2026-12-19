@@ -54,9 +54,9 @@ The checks need nothing else. The tool that makes the icon, the logo and the ban
 
 The data tables are built from sources that are not in this repository: the pages and lists of
 [Wowhead's database for WoW: Forever](https://www.wowhead.com/forever), read from client tables
-exported from <https://wago.tools> as well, pfQuest and a cMaNGOS `classic-db` dump. Each script
-says in its first lines what it takes. What the tables are built from is listed in the add-on's
-`THIRD_PARTY_NOTICES.md`.
+exported from <https://wago.tools> as well, the table of spawn points the GatherLite add-on ships,
+pfQuest and a cMaNGOS `classic-db` dump. Each script says in its first lines what it takes. What
+the tables are built from is listed in the add-on's `THIRD_PARTY_NOTICES.md`.
 
 ## Release
 
