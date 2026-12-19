@@ -271,8 +271,11 @@ def main(dump, units, units_es, wago, addon, trainers_dir=None):
     print('trainers: %d, standing in %d places (%d on Wowhead\'s list and in no trainer table, %d standing by their page)' % (
         len(trainers_out), sum(len(t['points']) for t in trainers_out), sum(1 for t in trainers_out if t['npc'] not in taught_ids), by_page))
     for trainer in trainers_out:
+        # A point by a page has no zone of the tables: it is named as the page named it, and the
+        # database has nothing to say of it.
         place = '; '.join('%s, map %d (%.1f, %.1f)%s' % (
-            zone_names.get(p['area']), p['mapID'], p['x'] * 100, p['y'] * 100, '' if p['agrees'] else ', not where the database has it') for p in trainer['points'])
+            zone_names.get(p['area']) or p.get('zone'), p['mapID'], p['x'] * 100, p['y'] * 100,
+            ', not where the database has it' if p['agrees'] is False else '') for p in trainer['points'])
         print('  %-22s %s  %s' % (trainer['name'], trainer['faction'], place))
     for note in notes:
         print('  note: ' + note)
