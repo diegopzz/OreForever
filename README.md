@@ -26,7 +26,7 @@ folder, so that `AddOns/OreForever/OreForever.toc` exists, then `/reload`. No ot
 | `authoring/OreForever` | The add-on: descriptor, data tables, the words of its profession in every language, textures, libraries, README, changelog, licence and notices. |
 | `authoring/_gather` | The engine the gathering add-ons share (`src`: map icons, routes, minimap, discoveries, settings page, commands, error log, and the strings in every language) and the libraries they ship. Not an add-on itself: it is copied into each by `tools/sync_engine.py`. |
 | `tools/harness` | A stand-in for the game client, and the scenarios the add-on is run against. |
-| `tools/*.py` | The checks and the packaging; `build_nodes.py`, which built the data tables, reading tables the other scripts hold; `check_strings.py`, which holds every translation against the English, key by key; the maker of the icon, the logo and the banner. |
+| `tools/*.py` | The checks and the packaging; `build_nodes.py`, which built the data tables, reading tables the other scripts hold; `check_strings.py`, which holds every translation against the English, key by key; `check_apis.py`, which holds every function the add-ons call of the client against the client's own API documentation, and says when one may hand back a value the client keeps secret; the maker of the icon, the logo and the banner. |
 | `branding` | The icon, the logo, the banner, and the text of the CurseForge page. |
 
 The engine is written once and kept in each repository of the three: this one holds a copy of it.
@@ -44,6 +44,7 @@ Then, from the root of the repository:
     python -I tools/lint_lua.py authoring/OreForever            # every file compiles as Lua 5.1, and the add-on's own rules hold
     python -I tools/run_tests.py authoring/OreForever           # the scenarios against the stand-in client, in every language of the game
     python -I tools/check_strings.py authoring/OreForever       # every translation is whole, in its own words, with its placeholders in order
+    python -I tools/check_apis.py authoring/OreForever   # every function of the client the add-on calls is one it has, and one that may hand back a secret value is read through a guard
     python -I tools/package.py authoring/OreForever dist/OreForever-<version>.zip
 
 After a change to `authoring/_gather`:
