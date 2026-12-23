@@ -63,9 +63,11 @@ the tables are built from is listed in the add-on's `THIRD_PARTY_NOTICES.md`.
 
 A change is released by a pull request whose merge lands on `main`: GitHub then checks, packages
 and uploads the add-on to CurseForge when its `## Version:` line changed, and tags it. The add-on's
-project number on CurseForge is in `tools/curseforge.json`; while it is empty there, the add-on is
-checked and packaged, and not uploaded. Its token is asked about all the same, on a pull request.
-The upload needs the repository secret `CF_API_TOKEN`.
+project on CurseForge is in `tools/curseforge.json`, with the type each upload is made as: beta
+until the add-on's README has been gone through in the game, release after that. While the number
+is empty there, the add-on is checked and packaged, and not uploaded; its token is asked about all
+the same, on a pull request. A run started by hand uploads the current version as the type chosen
+there. The upload needs the repository secret `CF_API_TOKEN`.
 
 ## Licence
 
