@@ -67,7 +67,9 @@ project on CurseForge is in `tools/curseforge.json`, with the type each upload i
 until the add-on's README has been gone through in the game, release after that. An add-on the
 file names no project for is checked and packaged, and not uploaded; its token is asked about all
 the same, on a pull request. A run started by hand uploads the current version as the type chosen
-there. The upload needs the repository secret `CF_API_TOKEN`.
+there. Every pull request to `main` is checked, whatever it touches, and `main` takes a change
+only by a pull request whose check has passed. The upload needs the repository secret
+`CF_API_TOKEN`.
 
 ## Licence
 
