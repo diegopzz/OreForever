@@ -70,7 +70,8 @@ file names no project for is checked and packaged, and not uploaded; its token i
 the same, on a pull request. A run started by hand uploads the current version as the type chosen
 there. Every pull request to `main` is checked, whatever it touches, and `main` takes a change
 only by a pull request whose check has passed. The upload needs the repository secret
-`CF_API_TOKEN`.
+`CF_API_TOKEN`. The actions the workflow runs on are looked at every week by Dependabot
+(`.github/dependabot.yml`), which opens a pull request when one has a new version.
 
 ## Licence
 
