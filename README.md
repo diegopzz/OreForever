@@ -8,8 +8,9 @@ Everything it does is described in its own README, which is in the package too:
 [authoring/OreForever/README.md](authoring/OreForever/README.md). The text of its CurseForge page is in
 `branding/CurseForge-listing-OreForever.md`.
 
-**Not yet tried in the real game.** The add-on is checked against a stand-in for the game client,
-in every language of the game. The checklist at the end of its README is for the first time in game.
+**Checked offline, and loaded in the real game.** The add-on is checked against a stand-in for the
+game client, in every language of the game, and has been loaded in the game without an error on
+record. The checklist at the end of its README is still to be gone through there.
 
 It is the sibling of [Skin Forever](https://github.com/diegopzz/SkinForever) and
 [Herb Forever](https://github.com/diegopzz/HerbForever), on the engine written for Skin Forever.
@@ -42,7 +43,7 @@ The checks need Python 3 (written on 3.11) with `lupa`, the Lua 5.1 runtime the 
 Then, from the root of the repository:
 
     python -I tools/lint_lua.py authoring/OreForever            # every file compiles as Lua 5.1, and the add-on's own rules hold
-    python -I tools/run_tests.py authoring/OreForever           # the scenarios against the stand-in client, in every language of the game
+    python -I tools/run_tests.py authoring/OreForever           # the scenarios against the stand-in client, in every language of the game; the README's figure for them is held to the number that ran
     python -I tools/check_strings.py authoring/OreForever       # every translation is whole, in its own words, with its placeholders in order
     python -I tools/check_apis.py authoring/OreForever   # every function of the client the add-on calls is one it has, one that may hand back a secret value is read through a guard, and every call is given the arguments the client's documentation asks for
     python -I tools/package.py authoring/OreForever dist/OreForever-<version>.zip
